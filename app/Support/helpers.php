@@ -1,6 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Storage;
 
 if (! function_exists('money')) {
     /** 12500 → « 12 500 FCFA » */
@@ -10,12 +9,20 @@ if (! function_exists('money')) {
     }
 }
 
+if (! function_exists('upload_url')) {
+    /** URL publique d'un fichier du disque « public », relative à l'hôte réellement visité */
+    function upload_url(string $path): string
+    {
+        return str_starts_with($path, 'http') ? $path : asset('storage/'.ltrim($path, '/'));
+    }
+}
+
 if (! function_exists('media_url')) {
     /** Fichier téléversé, URL externe ou illustration générée par défaut */
     function media_url(?string $path, string $visual, string $seed): string
     {
         if ($path) {
-            return str_starts_with($path, 'http') ? $path : Storage::disk('public')->url($path);
+            return upload_url($path);
         }
 
         return \App\Support\PhotoLibrary::url($visual, $seed);

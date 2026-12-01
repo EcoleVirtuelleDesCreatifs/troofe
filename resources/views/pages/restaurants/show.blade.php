@@ -34,7 +34,7 @@
         @foreach ($menu as $cat => $items)
           @foreach ($items as $m)
             <div class="menu-item" data-cat="{{ $cat }}">
-              @if ($m->image)<img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($m->image) }}" alt="" loading="lazy">@endif
+              @if ($m->image)<img src="{{ upload_url($m->image) }}" alt="" loading="lazy">@endif
               <div class="mi-body"><b>{{ $m->tr('name') }}</b>@if ($m->tr('description'))<div class="small muted">{{ $m->tr('description') }}</div>@endif<div class="tnum fw-semibold mt-1">{{ money($m->price) }}</div></div>
               @if ($restaurant->accepts_orders)<div class="qty"><button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="-1" aria-label="{{ __('Retirer') }}"><i class="bi bi-dash"></i></button><input type="number" min="0" max="50" value="0" name="items[{{ $m->id }}]" class="form-control form-control-sm" data-price="{{ $m->price }}" aria-label="{{ __('Quantité') }} {{ $m->name }}"><button type="button" class="btn btn-ghost btn-icon btn-sm" data-step="1" aria-label="{{ __('Ajouter') }}"><i class="bi bi-plus"></i></button></div>@endif
             </div>

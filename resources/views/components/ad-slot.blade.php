@@ -5,7 +5,7 @@
   $colors = ['brun' => ['#5A1E0E', '#F6EEE6', '#E2A65A'], 'ocre' => ['#B5802A', '#1E0D06', '#5A1E0E'], 'vert' => ['#2F5A3A', '#F1E2C5', '#E7C17A'], 'nuit' => ['#1F4E5A', '#F3E6CF', '#E7B04F']];
 @endphp
 @if ($campaign)
-  @php [$bg, $fg, $ac] = $colors[$campaign->color] ?? $colors['brun']; $img = $campaign->image ? \Illuminate\Support\Facades\Storage::disk('public')->url($campaign->image) : ($fallbackImage ?: media_url(null, 'article', 'ad'.$campaign->id)); @endphp
+  @php [$bg, $fg, $ac] = $colors[$campaign->color] ?? $colors['brun']; $img = $campaign->image ? upload_url($campaign->image) : ($fallbackImage ?: media_url(null, 'article', 'ad'.$campaign->id)); @endphp
   @if ($campaign->slot->format === 'native')
     <a class="card-x ad-native" href="{{ route('ads.click', $campaign) }}" target="_blank" rel="noopener sponsored nofollow" style="--ad-bg:{{ $bg }};--ad-fg:{{ $fg }};--ad-ac:{{ $ac }}">
       <div class="cover"><img src="{{ $img }}" alt=""><div class="tag-float"><span class="tag spon">{{ __('Sponsorisé') }}</span></div></div>

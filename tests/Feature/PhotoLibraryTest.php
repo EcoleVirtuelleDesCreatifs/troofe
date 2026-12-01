@@ -51,7 +51,7 @@ class PhotoLibraryTest extends TestCase
     public function test_uploaded_and_external_media_remain_prioritary(): void
     {
         $path = 'restaurants/my-photo.jpg';
-        $this->assertSame(Storage::disk('public')->url($path), media_url($path, 'restaurant', 'example'));
+        $this->assertSame(upload_url($path), media_url($path, 'restaurant', 'example'));
         $this->assertSame('https://example.com/photo.jpg', media_url('https://example.com/photo.jpg', 'restaurant', 'example'));
     }
 

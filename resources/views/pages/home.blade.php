@@ -28,7 +28,7 @@
      'img' => asset('assets/img/photos/galerie-8k2a8916-1280.webp'), 'b' => [$adStats['slots'], __('espaces publicitaires')]],
   ];
   if ($heroAd) {
-    $adImg = $heroAd->image ? \Illuminate\Support\Facades\Storage::disk('public')->url($heroAd->image) : media_url(null, 'article', 'ad'.$heroAd->id);
+    $adImg = $heroAd->image ? upload_url($heroAd->image) : media_url(null, 'article', 'ad'.$heroAd->id);
     $heroAd->increment('impressions');
     array_splice($slides, 2, 0, [[
       'k' => __('Partenaire'), 'e' => __('Sponsorisé').' · '.$heroAd->advertiser, 't' => [$heroAd->title], 'l' => $heroAd->text,

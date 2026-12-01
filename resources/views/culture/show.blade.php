@@ -2,7 +2,7 @@
 @section('content')
 @php
   $t = $talent; $craft = $t->isCraft(); $p = $t->minPrice();
-  $gallery = collect($t->gallery ?? [])->map(fn ($g) => \Illuminate\Support\Facades\Storage::disk('public')->url($g));
+  $gallery = collect($t->gallery ?? [])->map(fn ($g) => upload_url($g));
   if ($gallery->isEmpty()) { $gallery = collect(range(0, 3))->map(fn ($i) => $t->coverUrl('g'.$i))->unique()->values(); }
   $facts = array_filter([
     [__('Basé à'), trim(($t->district ? $t->district.', ' : '').$t->city)],
@@ -51,7 +51,7 @@
     @else
       <div class="section-head mt-2"><h2 class="h4 mb-0">{{ __('Catalogue') }}</h2><span class="small muted">{{ __('Prix atelier, hors livraison') }}</span></div>
       <div class="cu-products mb-4">@foreach ($t->offers as $o)
-        <div class="cu-product"><img src="{{ $o->image ? \Illuminate\Support\Facades\Storage::disk('public')->url($o->image) : media_url(null, $t->visual ?? 'tissage', 'p'.$o->id) }}" alt="" loading="lazy">
+        <div class="cu-product"><img src="{{ $o->image ? upload_url($o->image) : media_url(null, $t->visual ?? 'tissage', 'p'.$o->id) }}" alt="" loading="lazy">
           <div class="p-3 d-flex flex-column gap-1 flex-grow-1"><div class="d-flex justify-content-between gap-2"><b>{{ $o->tr('name') }}</b>@if ($o->is_custom)<span class="pill info">{{ __('Sur mesure') }}</span>@endif</div>
             @if ($o->tr('details'))<span class="small muted">{{ $o->tr('details') }}</span>@endif<span class="small muted"><i class="bi bi-hourglass-split"></i> {{ $o->lead_time }}</span>
             <div class="d-flex justify-content-between align-items-center mt-auto pt-2"><span class="price tnum">{{ money($o->price) }}</span><button type="button" class="btn btn-soft btn-sm" data-offer="{{ $o->id }}"><i class="bi bi-plus-lg"></i> {{ __('Commander') }}</button></div></div></div>
