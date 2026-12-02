@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Route;
 
 /* ---------- Pages publiques ---------- */
 Route::get('/', [HomeController::class, 'home'])->name('home');
+Route::get('/media/{path}', [\App\Http\Controllers\MediaController::class, 'show'])->where('path', '.+')->name('media.show');
 Route::get('/recherche', [HomeController::class, 'search'])->name('search');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemapIndex'])->name('sitemap');
 Route::get('/sitemaps/{section}.xml', [SeoController::class, 'sitemap'])->name('sitemap.section');

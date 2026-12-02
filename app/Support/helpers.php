@@ -10,10 +10,10 @@ if (! function_exists('money')) {
 }
 
 if (! function_exists('upload_url')) {
-    /** URL publique d'un fichier du disque « public », relative à l'hôte réellement visité */
+    /** URL publique d'un fichier du disque « public » : servi par Laravel (compatible avec les hébergeurs qui bloquent les liens symboliques) */
     function upload_url(string $path): string
     {
-        return str_starts_with($path, 'http') ? $path : asset('storage/'.ltrim($path, '/'));
+        return str_starts_with($path, 'http') ? $path : asset('media/'.ltrim($path, '/'));
     }
 }
 
