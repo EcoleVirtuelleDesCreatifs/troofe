@@ -50,7 +50,7 @@ class OperationalFlowsTest extends TestCase
         $this->seed();
         $paths = [];
         foreach (['fr', 'en'] as $locale) {
-            foreach (['', '/restaurants', '/encyclopedie', '/actualites', '/evenements', '/culture', '/danse', '/prestations', '/artisans', '/offres-pro', '/annonceurs', '/devenir-partenaire', '/contact', '/page/a-propos', '/recherche?q=jollof'] as $path) {
+            foreach (['', '/restaurants', '/encyclopedie', '/actualites', '/evenements', '/culture', '/danse', '/prestations', '/artisans', '/offres-pro', '/annonceurs', '/devenir-partenaire', '/contact', '/galerie', '/page/a-propos', '/recherche?q=jollof'] as $path) {
                 $paths[] = '/'.$locale.$path;
             }
             foreach ([Restaurant::class => 'restaurants', Dish::class => 'encyclopedie', Article::class => 'actualites', Event::class => 'evenements'] as $class => $path) {

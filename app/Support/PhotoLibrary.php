@@ -62,6 +62,37 @@ class PhotoLibrary
         'waakye' => 'photos/waakye.jpg',
     ];
 
+    /** Photothèque du Trôofê Festival : nom de fichier => [légende, catégorie, largeur, hauteur] (version 1280). */
+    public const GALLERY = [
+        '8k2a0148' => ['Danse masquée sur la grande scène du festival', 'scene', 1280, 855],
+        '8k2a9994' => ['Ballet et percussions traditionnelles', 'scene', 1280, 853],
+        'img_0192' => ['L’animateur fait monter l’ambiance sur scène', 'scene', 1280, 853],
+        '8k2a0378' => ['Aux platines, le DJ du village', 'scene', 1280, 1600],
+        '8k2a8916' => ['Stand de restauration et menu du jour', 'gastronomie', 1280, 853],
+        '8k2a0270' => ['Préparation traditionnelle au mortier', 'gastronomie', 1280, 1678],
+        '8k2a8903' => ['Cuisson au feu de bois, dans les règles de l’art', 'gastronomie', 1280, 1220],
+        '8k2a8873' => ['Tables dressées pour le dîner', 'gastronomie', 1280, 853],
+        '8k2a8889' => ['Grillades et bonne humeur au village', 'village', 1280, 931],
+        '8k2a8853' => ['L’équipe d’accueil en tenue traditionnelle', 'village', 1280, 868],
+        '8k2a0318' => ['Bijoux et accessoires au stand des créateurs', 'village', 1280, 853],
+    ];
+
+    public const GALLERY_CATEGORIES = [
+        'scene' => 'Scène & spectacles',
+        'gastronomie' => 'Gastronomie',
+        'village' => 'Village & rencontres',
+    ];
+
+    /** @return array<int, array{src: string, srcset: string, caption: string, category: string, width: int, height: int}> */
+    public static function gallery(): array
+    {
+        return collect(self::GALLERY)->map(function (array $photo, string $name) {
+            $src = asset("assets/img/photos/galerie-$name-1280.webp");
+
+            return ['src' => $src, 'srcset' => self::srcset($src), 'caption' => __($photo[0]), 'category' => $photo[1], 'width' => $photo[2], 'height' => $photo[3]];
+        })->values()->all();
+    }
+
     public static function srcset(string $url): ?string
     {
         return str_starts_with($url, asset('assets/img/photos/galerie-')) && preg_match('~/galerie-[a-z0-9_]+-1280\.webp$~', $url)

@@ -32,6 +32,7 @@ Route::get('/llms-full.txt', [SeoController::class, 'llmsFull'])->name('llms.ful
 Route::get('/feed.xml', [SeoController::class, 'feed'])->name('feed');
 Route::get('/indexnow.txt', [SeoController::class, 'indexNowKey'])->name('indexnow.key');
 Route::get('/illustration/{visual}/{seed}.svg', [HomeController::class, 'placeholder'])->name('placeholder')->where(['visual' => '[a-z]+', 'seed' => '[a-z0-9]+']);
+Route::get('/galerie', [HomeController::class, 'gallery'])->name('gallery');
 Route::get('/page/{page}', [HomeController::class, 'page'])->name('page')->whereIn('page', ['mentions-legales', 'confidentialite', 'conditions', 'a-propos']);
 
 Route::get('/restaurants', [RestaurantController::class, 'index'])->name('restaurants.index');
@@ -141,7 +142,7 @@ Route::middleware('auth')->prefix('compte')->name('account.')->controller(Accoun
 
 Route::get('/compte/connexion', fn () => redirect()->route('login'));
 
-$localizedPages = ['home', 'search', 'page', 'restaurants.index', 'restaurants.show', 'dishes.index', 'dishes.show', 'articles.index', 'articles.show', 'events.index', 'events.show', 'culture.hub', 'culture.index', 'culture.show', 'pricing', 'advertise', 'partner', 'contact'];
+$localizedPages = ['home', 'search', 'page', 'restaurants.index', 'restaurants.show', 'dishes.index', 'dishes.show', 'articles.index', 'articles.show', 'events.index', 'events.show', 'culture.hub', 'culture.index', 'culture.show', 'gallery', 'pricing', 'advertise', 'partner', 'contact'];
 foreach (Route::getRoutes()->getRoutes() as $publicRoute) {
     if (! in_array($publicRoute->getName(), $localizedPages, true)) {
         continue;

@@ -9,7 +9,7 @@
     @if ($cal)<input type="hidden" name="view" value="calendrier"><input type="hidden" name="mois" value="{{ $calMonth->format('Y-m') }}">@endif
     <div class="col-6 col-md-3"><select class="form-select" name="ville" aria-label="{{ __('Ville') }}"><option value="">{{ __('Toutes les villes') }}</option>@foreach ($cities as $v)<option @selected(request('ville') === $v)>{{ $v }}</option>@endforeach</select></div>
     <div class="col-6 col-md-3"><select class="form-select" name="categorie" aria-label="{{ __('Thème') }}"><option value="">{{ __('Tous les thèmes') }}</option>@foreach ($categories as $c)<option value="{{ $c }}" @selected(request('categorie') === $c)>{{ __($c) }}</option>@endforeach</select></div>
-    <div class="col-md-6 text-md-end"><button class="btn btn-ghost">{{ __('Filtrer') }}</button> <a class="btn btn-ghost" href="{{ route('partner') }}"><i class="bi bi-plus-lg"></i> {{ __('Proposer un événement') }}</a></div>
+    <div class="col-md-6 text-md-end"><button class="btn btn-ghost">{{ __('Filtrer') }}</button> <a class="btn btn-ghost" href="{{ route('gallery') }}"><i class="bi bi-images"></i> {{ __('Galerie photo') }}</a> <a class="btn btn-ghost" href="{{ route('partner') }}"><i class="bi bi-plus-lg"></i> {{ __('Proposer un événement') }}</a></div>
   </form>
   <div class="mb-4"><x-ad-slot code="events_banner" /></div>
   @if ($cal)

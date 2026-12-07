@@ -9,6 +9,10 @@
     ['events.index', __('Événements'), str_starts_with($r, 'events.')],
     ['partner', __('Devenir partenaire'), $r === 'partner' || $r === 'pricing'],
   ];
+  // Galerie : menu mobile uniquement, pour ne pas surcharger la barre du haut (liens aussi dans le pied de page et l'agenda)
+  if ($cls !== 'desk') {
+    array_splice($items, 6, 0, [['gallery', __('Galerie photo'), $r === 'gallery']]);
+  }
 @endphp
 <nav class="navlinks {{ $cls }}">
   @foreach ($items as [$name, $label, $on])

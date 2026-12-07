@@ -60,7 +60,7 @@
     <a href="{{ route('home') }}" class="brand" aria-label="{{ __('Trôofê — accueil') }}"><img src="{{ asset('assets/img/logo/logo-horizontal.svg') }}" alt="Trôofê" class="brand-logo"></a>
     @include('partials.nav', ['cls' => 'desk'])
     <div class="ms-auto d-flex align-items-center gap-1">
-      <button class="btn btn-ghost border-0 kbd-search d-none d-lg-inline-flex" data-search aria-label="{{ __('Rechercher') }}"><i class="bi bi-search"></i><span>{{ __('Rechercher') }}</span><kbd>Ctrl K</kbd></button>
+      <button class="btn btn-ghost border-0 kbd-search d-none d-lg-inline-flex" data-search aria-label="{{ __('Rechercher') }}"><i class="bi bi-search"></i><span>{{ __('Rechercher') }}</span></button>
       <button class="btn btn-ghost btn-icon border-0 d-lg-none" data-search aria-label="{{ __('Rechercher') }}"><i class="bi bi-search"></i></button>
       <div class="dropdown">
         <button class="btn btn-ghost btn-sm border-0 fw-semibold" data-bs-toggle="dropdown" aria-label="{{ __('Langue') }}">{{ strtoupper(app()->getLocale()) }}</button>
@@ -130,7 +130,7 @@
       <img src="{{ asset('assets/img/logo/logo-horizontal-negatif.svg') }}" alt="Trôofê" class="foot-logo">
       <p class="small muted mt-3" style="max-width:36ch">{{ __('La maison numérique de la gastronomie, de la culture et des savoir-faire africains.') }}</p>
     </div>
-    <div><h6>{{ __('Découvrir') }}</h6><a href="{{ route('restaurants.index') }}">{{ __('Restaurants') }}</a><a href="{{ route('dishes.index') }}">{{ __('Encyclopédie') }}</a><a href="{{ route('articles.index') }}">{{ __('Actualités') }}</a><a href="{{ route('events.index') }}">{{ __('Agenda') }}</a></div>
+    <div><h6>{{ __('Découvrir') }}</h6><a href="{{ route('restaurants.index') }}">{{ __('Restaurants') }}</a><a href="{{ route('dishes.index') }}">{{ __('Encyclopédie') }}</a><a href="{{ route('articles.index') }}">{{ __('Actualités') }}</a><a href="{{ route('events.index') }}">{{ __('Agenda') }}</a><a href="{{ route('gallery') }}">{{ __('Galerie photo') }}</a></div>
     <div><h6>{{ __('Publicité') }}</h6><a href="{{ route('advertise') }}">{{ __('Nos emplacements') }}</a><a href="{{ route('advertise') }}#home_hero">{{ __('Réserver un espace') }}</a><a href="{{ url('/pro') }}">{{ __('Mes campagnes') }}</a></div>
     <div><h6>{{ __('Professionnels') }}</h6><a href="{{ route('partner') }}">{{ __('Devenir partenaire') }}</a><a href="{{ route('advertise') }}">{{ __('Annoncer sur Trôofê') }}</a><a href="{{ url('/pro') }}">{{ __('Portail pro') }}</a><a href="{{ url('/admin') }}">{{ __('Administration') }}</a><span class="small muted d-block mt-2 user-select-all">{{ config('troofe.admin_email', 'contact@troofe.net') }}</span></div>
     <div><h6>{{ __('Trôofê') }}</h6><a href="{{ route('culture.hub') }}">{{ __('Culture & savoir-faire') }}</a><a href="{{ route('page', 'a-propos') }}">{{ __('À propos') }}</a><a href="{{ route('contact') }}">{{ __('Contact') }}</a><a href="{{ route('page', 'conditions') }}">{{ __('Conditions') }}</a><a href="{{ route('page', 'confidentialite') }}">{{ __('Confidentialité') }}</a><a href="{{ route('page', 'mentions-legales') }}">{{ __('Mentions légales') }}</a></div>
@@ -147,7 +147,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>window.TROOFE = { searchUrl: @json(route('search')), locale: @json(app()->getLocale()), i18n: { noResult: @json(__('Aucun résultat.')), error: @json(__('Une erreur est survenue. Réessayez.')) } };</script>
+<script>window.TROOFE = { searchUrl: @json(route('search')), locale: @json(app()->getLocale()), i18n: { noResult: @json(__('Aucun résultat.')), error: @json(__('Une erreur est survenue. Réessayez.')), showPassword: @json(__('Afficher le mot de passe')), hidePassword: @json(__('Masquer le mot de passe')) } };</script>
 <script src="{{ asset('assets/js/troofe.js') }}?v={{ filemtime(public_path('assets/js/troofe.js')) }}" defer></script>
 <script src="{{ asset('assets/js/motion.js') }}?v={{ filemtime(public_path('assets/js/motion.js')) }}" defer></script>
 @stack('scripts')

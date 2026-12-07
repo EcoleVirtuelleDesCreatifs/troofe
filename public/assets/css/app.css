@@ -73,3 +73,29 @@
 @media (hover:hover) and (pointer:fine){ .home-flow .card-x.mo.in:hover{ transform:translateY(-4px); transition-delay:0s; } }
 @media (max-width:767px){ .home-culture-intro{ grid-template-columns:1fr; } .home-culture-photo img{ aspect-ratio:16/10; } .home-top{ right:16px; bottom:20px; } }
 @media (prefers-reduced-motion:reduce){ .home-flow .mo{ opacity:1!important; transform:none!important; } .home-flow .hs2-art .disc img{ transform:scale(1.03); } .home-top{ transition:none; } }
+
+/* Afficher / masquer le mot de passe */
+.pw-field{ position:relative; flex:1 1 auto; width:100%; }
+.pw-field > .form-control{ padding-right:2.75rem; }
+.pw-toggle{ position:absolute; top:50%; right:.35rem; transform:translateY(-50%); display:inline-flex; align-items:center; justify-content:center; width:2.1rem; height:2.1rem; border:0; border-radius:8px; background:transparent; color:var(--muted); cursor:pointer; }
+.pw-toggle:hover{ color:var(--ink); background:var(--surface-2); }
+.pw-toggle:focus-visible{ outline:2px solid var(--brun, currentColor); outline-offset:1px; }
+.pw-field > .form-control::-ms-reveal{ display:none; }
+
+/* Galerie photo */
+.gallery-grid{ columns:3 280px; column-gap:1rem; }
+.gallery-item{ break-inside:avoid; margin:0 0 1rem; }
+.gallery-item[hidden]{ display:none; }
+.gallery-open{ display:block; width:100%; padding:0; border:0; background:var(--surface-2); border-radius:14px; overflow:hidden; cursor:zoom-in; }
+.gallery-open img{ display:block; width:100%; height:auto; transition:transform .5s ease; }
+.gallery-open:hover img, .gallery-open:focus-visible img{ transform:scale(1.04); }
+.gallery-item figcaption{ padding:.55rem .15rem 0; font-size:.9rem; color:var(--ink); }
+.gallery-item figcaption .eyebrow{ display:block; margin-bottom:.15rem; font-size:.7rem; }
+.gallery-modal .modal-content{ background:#111; color:#fff; border:0; border-radius:14px; overflow:hidden; }
+.gallery-modal img{ display:block; width:100%; max-height:80vh; object-fit:contain; background:#000; }
+.gallery-modal figcaption{ padding:.8rem 1rem; }
+.gallery-close{ position:absolute; top:.75rem; right:.75rem; z-index:2; background-color:rgba(0,0,0,.45); border-radius:50%; padding:.6rem; opacity:1; }
+.gallery-nav{ position:absolute; top:40%; z-index:2; width:2.75rem; height:2.75rem; border:0; border-radius:50%; background:rgba(0,0,0,.5); color:#fff; font-size:1.2rem; display:inline-flex; align-items:center; justify-content:center; }
+.gallery-nav.prev{ left:.75rem; } .gallery-nav.next{ right:.75rem; }
+.gallery-nav:hover{ background:rgba(0,0,0,.75); }
+@media (prefers-reduced-motion: reduce){ .gallery-open img{ transition:none; } }

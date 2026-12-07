@@ -53,7 +53,7 @@ class SeoController extends Controller
         return match ($section) {
             'pages' => collect([[route('home'), '1.0', 'daily'], [route('restaurants.index'), '0.9', 'daily'], [route('culture.hub'), '0.9', 'weekly'], [route('events.index'), '0.9', 'daily'],
                 [route('dishes.index'), '0.8', 'weekly'], [route('articles.index'), '0.8', 'daily'], [route('pricing'), '0.6', 'monthly'], [route('partner'), '0.6', 'monthly'],
-                [route('advertise'), '0.5', 'monthly'], [route('contact'), '0.3', 'yearly'], [route('page', 'a-propos'), '0.4', 'yearly']])
+                [route('advertise'), '0.5', 'monthly'], [route('contact'), '0.3', 'yearly'], [route('gallery'), '0.5', 'monthly'], [route('page', 'a-propos'), '0.4', 'yearly']])
                 ->merge(collect(Talent::TYPES)->map(fn ($t) => [route('culture.index', $t['route']), '0.8', 'weekly'])->values())
                 ->merge(Restaurant::published()->distinct()->pluck('city')->map(fn ($c) => [route('restaurants.index', ['city' => $c]), '0.7', 'weekly']))
                 ->map(fn ($r) => ['loc' => $r[0], 'lastmod' => null, 'image' => null, 'title' => null, 'priority' => $r[1], 'freq' => $r[2]])->all(),

@@ -85,6 +85,17 @@ class HomeController extends Controller
         return response($svg, 200, ['Content-Type' => 'image/svg+xml', 'Cache-Control' => 'public, max-age=2592000, immutable']);
     }
 
+    public function gallery()
+    {
+        $photos = \App\Support\PhotoLibrary::gallery();
+        seo()->title(__('Galerie photo du Trôofê Festival'))
+            ->description(__('Danse, musique, cuisine et rencontres : revivez en images les temps forts du Trôofê Festival.'))
+            ->image($photos[0]['src'])
+            ->schema(\App\Support\SchemaOrg::breadcrumbs([__('Galerie photo') => null]));
+
+        return view('pages.gallery', ['photos' => $photos, 'categories' => \App\Support\PhotoLibrary::GALLERY_CATEGORIES]);
+    }
+
     public function page(string $page)
     {
         seo()->title(['mentions-legales' => __('Mentions légales'), 'confidentialite' => __('Politique de confidentialité'), 'conditions' => __('Conditions d\'utilisation'), 'a-propos' => __('À propos')][$page]);

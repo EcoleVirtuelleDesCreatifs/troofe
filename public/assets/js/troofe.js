@@ -27,6 +27,51 @@
     b.disabled = false;
   });
 
+  /* Afficher / masquer le mot de passe pendant la saisie */
+  $$('input[type="password"]').forEach(input => {
+    const wrap = document.createElement('div');
+    wrap.className = 'pw-field';
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    if (input.style.maxWidth) { wrap.style.maxWidth = input.style.maxWidth; input.style.maxWidth = ''; }
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pw-toggle';
+    const sync = shown => { b.innerHTML = '<i class="bi ' + (shown ? 'bi-eye-slash' : 'bi-eye') + '" aria-hidden="true"></i>'; b.setAttribute('aria-label', shown ? TROOFE.i18n.hidePassword : TROOFE.i18n.showPassword); b.setAttribute('aria-pressed', shown); b.title = b.getAttribute('aria-label'); };
+    sync(false);
+    if (input.id) b.setAttribute('aria-controls', input.id);
+    b.addEventListener('click', () => {
+      const shown = input.type === 'password';
+      const start = input.selectionStart, end = input.selectionEnd;
+      input.type = shown ? 'text' : 'password';
+      sync(shown);
+      input.focus();
+      try { input.setSelectionRange(start, end); } catch {}
+    });
+    input.form?.addEventListener('submit', () => { input.type = 'password'; sync(false); });
+    wrap.appendChild(b);
+  });
+
+  /* Galerie photo : filtres et visionneuse */
+  const gallery = $('[data-gallery]'), lb = $('#gallery-lightbox');
+  if (gallery && lb && window.bootstrap) {
+    const photos = JSON.parse($('#gallery-data').textContent), items = $$('.gallery-item', gallery);
+    const modal = bootstrap.Modal.getOrCreateInstance(lb), img = $('[data-lightbox-img]', lb);
+    let idx = 0;
+    const visible = () => items.map((el, k) => el.hidden ? -1 : k).filter(k => k >= 0);
+    const show = k => { idx = k; img.src = photos[k].src; img.alt = photos[k].caption; $('[data-lightbox-caption]', lb).textContent = photos[k].caption; const v = visible(); $('[data-lightbox-count]', lb).textContent = (v.indexOf(k) + 1) + ' / ' + v.length; };
+    const step = d => { const v = visible(), p = v.indexOf(idx); show(v[(p + d + v.length) % v.length]); };
+    $$('[data-gallery-index]', gallery).forEach(b => b.addEventListener('click', () => { show(+b.dataset.galleryIndex); modal.show(); }));
+    $$('[data-lightbox-step]', lb).forEach(b => b.addEventListener('click', () => step(+b.dataset.lightboxStep)));
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+    let sx = null;
+    lb.addEventListener('pointerdown', e => { sx = e.clientX; });
+    lb.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 50) step(e.clientX < sx ? 1 : -1); sx = null; });
+    $$('[data-filter]').forEach(b => b.addEventListener('click', () => {
+      $$('[data-filter]').forEach(o => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b); });
+      items.forEach(el => { el.hidden = b.dataset.filter !== 'all' && el.dataset.category !== b.dataset.filter; });
+    }));
+  }
+
   /* Recherche instantanée (Ctrl+K) */
   const modalEl = $('#searchModal');
   if (modalEl) {
