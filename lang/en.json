@@ -1279,5 +1279,15 @@
     "Bijoux et accessoires au stand des créateurs": "Jewellery and accessories at the designers' stall",
     "Afficher le mot de passe": "Show password",
     "Masquer le mot de passe": "Hide password",
-    "Gastronomie": "Gastronomy"
+    "Gastronomie": "Gastronomy",
+    "La galerie arrive bientôt.": "The gallery is coming soon.",
+    "photo": "photo",
+    "Légende (FR)": "Caption (FR)",
+    "Légende (EN)": "Caption (EN)",
+    "Légende": "Caption",
+    "Thème": "Theme",
+    "Publiée": "Published",
+    "Ajouter une photo": "Add a photo",
+    "Facultatif : la légende française est utilisée à défaut.": "Optional: the French caption is used otherwise.",
+    "JPG, PNG ou WebP, 4 Mo maximum. Format conseillé : 1280 px de large.": "JPG, PNG or WebP, 4 MB max. Recommended: 1280 px wide."
 }

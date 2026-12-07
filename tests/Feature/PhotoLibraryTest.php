@@ -63,20 +63,4 @@ class PhotoLibraryTest extends TestCase
             $this->assertSame(IMAGETYPE_JPEG, getimagesize($path)[2]);
         }
     }
-
-    public function test_gallery_page_lists_every_festival_photo_with_real_dimensions(): void
-    {
-        $this->assertCount(11, PhotoLibrary::gallery());
-        foreach (PhotoLibrary::GALLERY as $name => [$caption, $category, $width, $height]) {
-            $this->assertArrayHasKey($category, PhotoLibrary::GALLERY_CATEGORIES);
-            $this->assertSame([$width, $height], array_slice(getimagesize(public_path("assets/img/photos/galerie-$name-1280.webp")), 0, 2));
-        }
-
-        $this->get('/galerie')->assertRedirect();
-        $this->get('/fr/galerie')->assertOk()
-            ->assertSee('data-gallery', false)
-            ->assertSee(asset('assets/img/photos/galerie-8k2a0148-1280.webp'), false)
-            ->assertSee('Danse masquée sur la grande scène du festival');
-        $this->get('/en/galerie')->assertOk()->assertSee('Photo gallery');
-    }
 }

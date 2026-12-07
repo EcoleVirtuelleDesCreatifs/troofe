@@ -87,13 +87,15 @@ class HomeController extends Controller
 
     public function gallery()
     {
-        $photos = \App\Support\PhotoLibrary::gallery();
+        $photos = \App\Models\GalleryPhoto::published()->get();
         seo()->title(__('Galerie photo du Trôofê Festival'))
             ->description(__('Danse, musique, cuisine et rencontres : revivez en images les temps forts du Trôofê Festival.'))
-            ->image($photos[0]['src'])
+            ->image($photos->first()?->url())
             ->schema(\App\Support\SchemaOrg::breadcrumbs([__('Galerie photo') => null]));
 
-        return view('pages.gallery', ['photos' => $photos, 'categories' => \App\Support\PhotoLibrary::GALLERY_CATEGORIES]);
+        $categories = collect(\App\Models\GalleryPhoto::CATEGORIES)->only($photos->pluck('category')->unique())->map(fn ($label) => __($label));
+
+        return view('pages.gallery', ['photos' => $photos, 'categories' => $categories]);
     }
 
     public function page(string $page)

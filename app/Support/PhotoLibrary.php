@@ -62,35 +62,41 @@ class PhotoLibrary
         'waakye' => 'photos/waakye.jpg',
     ];
 
-    /** Photothèque du Trôofê Festival : nom de fichier => [légende, catégorie, largeur, hauteur] (version 1280). */
-    public const GALLERY = [
-        '8k2a0148' => ['Danse masquée sur la grande scène du festival', 'scene', 1280, 855],
-        '8k2a9994' => ['Ballet et percussions traditionnelles', 'scene', 1280, 853],
-        'img_0192' => ['L’animateur fait monter l’ambiance sur scène', 'scene', 1280, 853],
-        '8k2a0378' => ['Aux platines, le DJ du village', 'scene', 1280, 1600],
-        '8k2a8916' => ['Stand de restauration et menu du jour', 'gastronomie', 1280, 853],
-        '8k2a0270' => ['Préparation traditionnelle au mortier', 'gastronomie', 1280, 1678],
-        '8k2a8903' => ['Cuisson au feu de bois, dans les règles de l’art', 'gastronomie', 1280, 1220],
-        '8k2a8873' => ['Tables dressées pour le dîner', 'gastronomie', 1280, 853],
-        '8k2a8889' => ['Grillades et bonne humeur au village', 'village', 1280, 931],
-        '8k2a8853' => ['L’équipe d’accueil en tenue traditionnelle', 'village', 1280, 868],
-        '8k2a0318' => ['Bijoux et accessoires au stand des créateurs', 'village', 1280, 853],
+    public const FESTIVAL_GALLERY = [
+        ['8k2a0148', 'Danse masquée sur la grande scène du festival', 'Masked dance on the festival\'s main stage', 'scene'],
+        ['8k2a9994', 'Ballet et percussions traditionnelles', 'Traditional ballet and percussion', 'scene'],
+        ['img_0192', 'L’animateur fait monter l’ambiance sur scène', 'The host warms up the crowd on stage', 'scene'],
+        ['8k2a0378', 'Aux platines, le DJ du village', 'The village DJ on the decks', 'scene'],
+        ['8k2a8916', 'Stand de restauration et menu du jour', 'Food stall and today\'s menu', 'gastronomie'],
+        ['8k2a0270', 'Préparation traditionnelle au mortier', 'Traditional mortar-and-pestle preparation', 'gastronomie'],
+        ['8k2a8903', 'Cuisson au feu de bois, dans les règles de l’art', 'Wood-fire cooking, done the proper way', 'gastronomie'],
+        ['8k2a8873', 'Tables dressées pour le dîner', 'Tables set for dinner', 'gastronomie'],
+        ['8k2a8889', 'Grillades et bonne humeur au village', 'Grilled food and good spirits in the village', 'village'],
+        ['8k2a8853', 'L’équipe d’accueil en tenue traditionnelle', 'The welcome team in traditional dress', 'village'],
+        ['8k2a0318', 'Bijoux et accessoires au stand des créateurs', 'Jewellery and accessories at the designers\' stall', 'village'],
     ];
 
-    public const GALLERY_CATEGORIES = [
-        'scene' => 'Scène & spectacles',
-        'gastronomie' => 'Gastronomie',
-        'village' => 'Village & rencontres',
-    ];
-
-    /** @return array<int, array{src: string, srcset: string, caption: string, category: string, width: int, height: int}> */
-    public static function gallery(): array
+    /** Copie les photos du Trôofê Festival dans le disque des téléversements et les inscrit dans la galerie */
+    public static function importFestivalGallery(): void
     {
-        return collect(self::GALLERY)->map(function (array $photo, string $name) {
-            $src = asset("assets/img/photos/galerie-$name-1280.webp");
-
-            return ['src' => $src, 'srcset' => self::srcset($src), 'caption' => __($photo[0]), 'category' => $photo[1], 'width' => $photo[2], 'height' => $photo[3]];
-        })->values()->all();
+        $disk = \Illuminate\Support\Facades\Storage::disk('public');
+        $now = now();
+        foreach (self::FESTIVAL_GALLERY as $i => [$name, $caption, $captionEn, $category]) {
+            $source = public_path("assets/img/photos/galerie-$name-1280.webp");
+            if (! is_file($source)) {
+                continue;
+            }
+            $path = "galerie/festival-$name.webp";
+            if (! $disk->exists($path)) {
+                $disk->put($path, file_get_contents($source));
+            }
+            [$width, $height] = getimagesize($source);
+            \Illuminate\Support\Facades\DB::table('gallery_photos')->insert([
+                'image' => $path, 'caption' => $caption, 'caption_en' => $captionEn, 'category' => $category,
+                'width' => $width, 'height' => $height, 'sort_order' => $i + 1, 'is_published' => true,
+                'created_at' => $now, 'updated_at' => $now,
+            ]);
+        }
     }
 
     public static function srcset(string $url): ?string
