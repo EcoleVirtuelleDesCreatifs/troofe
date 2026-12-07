@@ -135,7 +135,6 @@
     <div><h6>{{ __('Professionnels') }}</h6><a href="{{ route('partner') }}">{{ __('Devenir partenaire') }}</a><a href="{{ route('advertise') }}">{{ __('Annoncer sur Trôofê') }}</a><a href="{{ url('/pro') }}">{{ __('Portail pro') }}</a><a href="{{ url('/admin') }}">{{ __('Administration') }}</a><span class="small muted d-block mt-2 user-select-all">{{ config('troofe.admin_email', 'contact@troofe.net') }}</span></div>
     <div><h6>{{ __('Trôofê') }}</h6><a href="{{ route('culture.hub') }}">{{ __('Culture & savoir-faire') }}</a><a href="{{ route('page', 'a-propos') }}">{{ __('À propos') }}</a><a href="{{ route('contact') }}">{{ __('Contact') }}</a><a href="{{ route('page', 'conditions') }}">{{ __('Conditions') }}</a><a href="{{ route('page', 'confidentialite') }}">{{ __('Confidentialité') }}</a><a href="{{ route('page', 'mentions-legales') }}">{{ __('Mentions légales') }}</a></div>
   </div>
-  @include('partials.photo-credits')
   <div class="wrap gutter d-flex justify-content-between flex-wrap gap-2 small muted pb-4 pt-3"><span>© {{ date('Y') }} Trôofê</span><span>@foreach (\App\Http\Middleware\SetLocale::LOCALES as $code => $label)<a href="{{ locale_url($code) }}" class="d-inline ms-2 {{ app()->getLocale() === $code ? 'fw-bold' : '' }}">{{ $label }}</a>@endforeach</span></div>
 </footer>
 
